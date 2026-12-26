@@ -1,0 +1,32 @@
+% !TeX program = pdflatex
+% Корневая точка входа для основного конспекта.
+% Сборка из корня проекта: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{setup/preamble.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{34mm}
+  {\Large\bfseries Конспект к экзамену\par}
+  \vspace{8mm}
+  {\Huge\bfseries Математический анализ III\par}
+  \vspace{5mm}
+  {\color{Accent}\rule{0.58\textwidth}{0.7pt}\par}
+  \vfill
+  {\large 2026/2027 учебный год\par}
+  \vspace*{18mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\frontmatter
+\tableofcontents
+\mainmatter
+
+% Порядок тематических глав задаётся в chapters/order.tex.
+% Заголовки глав не нумеруются; номера экзаменационных вопросов сквозные.
+\input{chapters/order.tex}
+
+\end{document}

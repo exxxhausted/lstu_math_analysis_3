@@ -1,0 +1,243 @@
+% Один файл = один экзаменационный вопрос.
+% Не вводите номера вручную: их формирует LaTeX.
+\examquestion{reduction-to-iterated}{Сведение двойного интеграла к повторному в случае прямоугольной области. Сведение двойного интеграла к повторному в случае криволинейной области}
+
+Вычисление двойного интеграла сводится к последовательному вычислению двух
+однократных интегралов. Ниже рассматриваются два случая: когда область
+интегрирования является прямоугольником и когда она ограничена криволинейными
+дугами.
+
+\subsection*{Прямоугольная область}
+
+\begin{theorem}{Сведение двойного интеграла к повторному в прямоугольнике}{reduction-to-iterated-rectangle}
+  Пусть функция $f(x,y)$ интегрируема в прямоугольнике
+  $R=[a,b]\times[c,d]$ и пусть для каждого $x\in[a,b]$ существует
+  однократный интеграл
+  \begin{equation}
+    I(x)=\int_{c}^{d} f(x,y)\dd y .
+    \label{eq:inner-integral}
+  \end{equation}
+  Тогда существует повторный интеграл
+  \[
+    \int_{a}^{b} I(x)\dd x=\int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y
+  \]
+  и справедливо равенство
+  \begin{equation}
+    \iint_{R} f(x,y)\dd x\dd y
+      =\int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y .
+    \label{eq:reduction-rectangle}
+  \end{equation}
+\end{theorem}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[scale=1.05]
+    \def\xa{0.7}
+    \def\xb{4.3}
+    \def\yc{0.6}
+    \def\yd{2.7}
+    \draw[->] (-0.3,0) -- (5.0,0) node[below] {$x$};
+    \draw[->] (0,-0.25) -- (0,3.2) node[left] {$y$};
+    \fill[CorBlue!12] (\xa,\yc) rectangle (\xb,\yd);
+    \fill[CorBlue!22] (2.45,\yc) rectangle (2.95,\yd);
+    \foreach \x in {1.2,1.75,2.45,2.95,3.5} {
+      \draw[Rule] (\x,\yc) -- (\x,\yd);
+    }
+    \foreach \y in {1.1,1.6,2.1} {
+      \draw[Rule] (\xa,\y) -- (\xb,\y);
+    }
+    \draw[thick,Ink] (\xa,\yc) rectangle (\xb,\yd);
+    \node at (3.9,2.35) {$R$};
+    \node[below] at (\xa,\yc-0.05) {$a$};
+    \node[below] at (\xb,\yc-0.05) {$b$};
+    \node[left] at (\xa-0.05,\yc) {$c$};
+    \node[left] at (\xa-0.05,\yd) {$d$};
+    \node[below] at (2.7,0) {$\xi$};
+    \draw[dashed,Accent] (2.7,\yc) -- (2.7,\yd);
+  \end{tikzpicture}
+  \caption{Разбиение прямоугольника $R$; при фиксированном $x=\xi$ внутренний
+  интеграл берётся по вертикальному отрезку.}
+  \label{fig:rectangle-partition}
+\end{figure}
+
+\begin{proof}
+  Разобьём прямоугольник $R$ точками
+  \[
+    a=x_0<x_1<\dots<x_n=b,\qquad c=y_0<y_1<\dots<y_p=d
+  \]
+  на частичные прямоугольники
+  $R_{kl}=[x_{k-1},x_k]\times[y_{l-1},y_l]$
+  ($k=1,\dots,n$; $l=1,\dots,p$). Пусть $\lambda$ --- диаметр разбиения,
+  \[
+    M_{kl}=\sup_{R_{kl}} f(x,y),\qquad m_{kl}=\inf_{R_{kl}} f(x,y),
+  \]
+  а $S$ и $s$ --- верхняя и нижняя суммы Дарбу функции $f$. Тогда всюду
+  на прямоугольнике $R_{kl}$
+  \begin{equation}
+    m_{kl}\le f(x,y)\le M_{kl}.
+    \label{eq:darboux-bounds}
+  \end{equation}
+  Зафиксируем произвольное число $\xi_k\in[x_{k-1},x_k]$ и проинтегрируем
+  неравенство \eqref{eq:darboux-bounds} по $y$ в пределах от $y_{l-1}$ до
+  $y_l$, положив в нём $x=\xi_k$. Получим
+  \begin{equation}
+    m_{kl}\,\Delta y_l
+      \le \int_{y_{l-1}}^{y_l} f(\xi_k,y)\dd y
+      \le M_{kl}\,\Delta y_l .
+    \label{eq:integrated-bounds}
+  \end{equation}
+  Умножим \eqref{eq:integrated-bounds} на $\Delta x_k$ и просуммируем
+  полученные неравенства сначала по всем $l$ от $1$ до $p$, а затем по всем
+  $k$ от $1$ до $n$. Используя обозначение \eqref{eq:inner-integral}, будем
+  иметь
+  \begin{equation}
+    s=\sum_{k=1}^{n}\sum_{l=1}^{p} m_{kl}\,\Delta x_k\,\Delta y_l
+      \le \sum_{k=1}^{n} I(\xi_k)\,\Delta x_k
+      \le \sum_{k=1}^{n}\sum_{l=1}^{p} M_{kl}\,\Delta x_k\,\Delta y_l=S .
+    \label{eq:squeeze}
+  \end{equation}
+  Пусть $\lambda\to0$. Тогда и $\max_k\Delta x_k\to0$, а суммы $s$ и $S$
+  стремятся к двойному интегралу
+  $\iint_R f(x,y)\dd x\dd y$. Следовательно, средняя сумма в
+  \eqref{eq:squeeze} имеет предел, равный тому же двойному интегралу. Но эта
+  сумма является интегральной суммой для функции $I(x)$ на отрезке $[a,b]$,
+  отвечающей разбиению $\{x_k\}$ и точкам $\xi_k$, поэтому в силу
+  \eqref{eq:inner-integral} её предел равен
+  \[
+    \int_{a}^{b} I(x)\dd x=\int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y .
+  \]
+  Таким образом, повторный интеграл существует и равен двойному.
+\end{proof}
+
+\begin{remark}[title={О перемене ролей $x$ и $y$}]
+  Из доказательства видно, что переменные $x$ и $y$ можно поменять ролями:
+  если $f$ интегрируема в $R$, а для каждого $y\in[c,d]$ существует
+  $\int_a^b f(x,y)\dd x$, то существует повторный интеграл
+  $\int_c^d\dd y\int_a^b f(x,y)\dd x$ и он равен двойному интегралу по $R$.
+\end{remark}
+
+\begin{remark}[title={О непрерывности подынтегральной функции}]
+  Непрерывность $f$ не требуется: достаточно интегрируемости $f$ в $R$ и
+  существования однократного интеграла \eqref{eq:inner-integral} для каждого
+  $x\in[a,b]$. В частности, для непрерывной функции оба условия выполнены
+  автоматически.
+\end{remark}
+
+\clearpage
+\subsection*{Криволинейная область}
+
+\begin{theorem}{Сведение двойного интеграла к повторному в криволинейной области}{reduction-to-iterated-curvilinear}
+  Пусть выполнены два условия:
+  \begin{enumerate}
+    \item область $D$ такова, что любая прямая, параллельная оси $Oy$,
+      пересекает её границу $\Gamma$ по целому отрезку $[y_1(x),y_2(x)]$
+      либо не более чем в двух точках, ординаты которых равны $y_1(x)$ и
+      $y_2(x)$, где $y_1(x)\le y_2(x)$ (рис.~\ref{fig:curvilinear-domain});
+    \item функция $f(x,y)$ интегрируема в $D$ и для любого $x\in[a,b]$, где
+      $[a,b]$ --- проекция $D$ на ось $Ox$, существует однократный интеграл
+      \[
+        I(x)=\int_{y_1(x)}^{y_2(x)} f(x,y)\dd y .
+      \]
+  \end{enumerate}
+  Тогда существует повторный интеграл
+  \[
+    \int_{a}^{b} I(x)\dd x
+      =\int_{a}^{b}\dd x\int_{y_1(x)}^{y_2(x)} f(x,y)\dd y
+  \]
+  и справедливо равенство
+  \begin{equation}
+    \iint_{D} f(x,y)\dd x\dd y
+      =\int_{a}^{b}\dd x\int_{y_1(x)}^{y_2(x)} f(x,y)\dd y .
+    \label{eq:reduction-curvilinear}
+  \end{equation}
+\end{theorem}
+
+\begin{figure}[!ht]
+  \centering
+  \begin{tikzpicture}[scale=1.0]
+    \draw[->] (-0.3,0) -- (5.4,0) node[below] {$x$};
+    \draw[->] (0,-0.4) -- (0,3.4) node[left] {$y$};
+    \fill[CorBlue!12]
+      plot[domain=1:4.4,samples=80] (\x,{2.5+0.28*sin((\x-1)*70)})
+      -- plot[domain=4.4:1,samples=80] (\x,{0.9+0.18*sin((\x-1)*90+30)})
+      -- cycle;
+    \draw[thick,Ink]
+      plot[domain=1:4.4,samples=80] (\x,{2.5+0.28*sin((\x-1)*70)});
+    \draw[thick,Ink]
+      plot[domain=1:4.4,samples=80] (\x,{0.9+0.18*sin((\x-1)*90+30)});
+    \draw[thick,Ink] (1,2.5) -- (1,{0.9+0.18*sin(30)});
+    \draw[thick,Ink] (4.4,{2.5+0.28*sin(3.4*70)})
+      -- (4.4,{0.9+0.18*sin(3.4*90+30)});
+    \draw[dashed,Accent] (2.7,{0.9+0.18*sin(1.7*90+30)})
+      -- (2.7,{2.5+0.28*sin(1.7*70)});
+    \fill[Accent] (2.7,{0.9+0.18*sin(1.7*90+30)}) circle (1.4pt);
+    \fill[Accent] (2.7,{2.5+0.28*sin(1.7*70)}) circle (1.4pt);
+    \node at (3.5,1.6) {$D$};
+    \node[below] at (1,0) {$a$};
+    \node[below] at (4.4,0) {$b$};
+    \node[below] at (2.7,0) {$\xi$};
+    \node[above,yshift=2pt] at (2.7,{2.5+0.28*sin(1.7*70)}) {$y_2(\xi)$};
+    \node[below,yshift=-1pt] at (2.7,{0.9+0.18*sin(1.7*90+30)}) {$y_1(\xi)$};
+    \node[above left] at (1.6,{2.5+0.28*sin(0.6*70)}) {$y=y_2(x)$};
+    \node[above] at (2.0,{0.9+0.18*sin(1.0*90+30)}) {$y=y_1(x)$};
+    \node[left] at (0.92,1.75) {$\Gamma$};
+  \end{tikzpicture}
+  \caption{Криволинейная область $D$: при фиксированном $x=\xi$ внутренний
+  интеграл берётся от $y_1(\xi)$ до $y_2(\xi)$.}
+  \label{fig:curvilinear-domain}
+\end{figure}
+
+\begin{proof}
+  Обозначим через $R=[a',b']\times[c',d']$ прямоугольник со сторонами,
+  параллельными координатным осям, содержащий область $D$, и определим на нём
+  функцию
+  \[
+    F(x,y)=
+    \begin{cases}
+      f(x,y), & (x,y)\in D,\\[2pt]
+      0, & (x,y)\in R\setminus D .
+    \end{cases}
+  \]
+  По определению интеграла по области функция $F$ интегрируема в $R$,
+  причём
+  \[
+    \iint_{R} F(x,y)\dd x\dd y=\iint_{D} f(x,y)\dd x\dd y .
+  \]
+  При каждом фиксированном $x$ сечение области $D$ прямой, параллельной оси
+  $Oy$, есть отрезок $[y_1(x),y_2(x)]$ (для $x\notin[a,b]$ оно пусто),
+  поэтому
+  \[
+    \int_{c'}^{d'} F(x,y)\dd y
+      =\int_{y_1(x)}^{y_2(x)} f(x,y)\dd y=I(x),
+  \]
+  а вне отрезка $[a,b]$ этот интеграл равен нулю. Значит, для $F$ в $R$
+  выполнены все условия теоремы
+  \ref{thm:reduction-to-iterated-rectangle}, и по формуле
+  \eqref{eq:reduction-rectangle}
+  \[
+    \iint_{R} F(x,y)\dd x\dd y
+      =\int_{a}^{b}\dd x\int_{y_1(x)}^{y_2(x)} f(x,y)\dd y .
+  \]
+  Сопоставляя два последних равенства, получаем \eqref{eq:reduction-curvilinear}.
+\end{proof}
+
+\begin{remark}[title={О перемене ролей $x$ и $y$}]
+  В теореме можно поменять $x$ и $y$ ролями. Если любая прямая, параллельная
+  оси $Ox$, пересекает границу $\Gamma$ по целому отрезку $[x_1(y),x_2(y)]$
+  либо не более чем в двух точках с абсциссами $x_1(y)\le x_2(y)$, а $f$
+  интегрируема в $D$ и для каждого $y\in[c,d]$, где $[c,d]$ --- проекция $D$
+  на ось $Oy$, существует $\int_{x_1(y)}^{x_2(y)} f(x,y)\dd x$, то
+  \[
+    \iint_{D} f(x,y)\dd x\dd y
+      =\int_{c}^{d}\dd y\int_{x_1(y)}^{x_2(y)} f(x,y)\dd x .
+  \]
+\end{remark}
+
+\begin{remark}[title={О разбиении области}]
+  Если область $D$ не удовлетворяет требованиям теоремы или предыдущего
+  замечания, её часто удаётся разбить на конечное число областей указанного
+  типа, не имеющих общих внутренних точек. В силу аддитивности интеграла
+  интеграл по $D$ равен сумме интегралов по этим областям, и к каждой из них
+  применима формула сведения к повторному интегралу.
+\end{remark}
+

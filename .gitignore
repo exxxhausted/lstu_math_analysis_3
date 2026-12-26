@@ -1,0 +1,25 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Generated PDFs
+/main.pdf
+/example/main.pdf
+
+# OCR/build working directories
+/build/
+/example/build/
+
+# OS/editor service files
+.DS_Store
+Thumbs.db

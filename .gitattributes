@@ -1,0 +1,8 @@
+# Normalize text files to LF so the project builds consistently on any OS.
+* text=auto eol=lf
+
+# Binary sources and figures
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

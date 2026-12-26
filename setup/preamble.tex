@@ -1,0 +1,245 @@
+% Общие настройки и оформление. Содержимое глав и экзаменационных вопросов
+% здесь не размещать.
+
+% Язык и стандартные шрифты Computer Modern
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+% Математика и графика
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,breakable,skins}
+
+% Страница и типографика
+\usepackage[
+  top=24mm,bottom=25mm,left=27mm,right=23mm,
+  headheight=14pt,headsep=8mm,footskip=12mm
+]{geometry}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
+
+% Палитра: мягкие фоны, контрастные маркеры
+\definecolor{Ink}{HTML}{263238}
+\definecolor{Accent}{HTML}{496B78}
+\definecolor{Rule}{HTML}{CCD4D8}
+\definecolor{DefGreen}{HTML}{397456}
+\definecolor{DefBg}{HTML}{F1F7F3}
+\definecolor{ThmRed}{HTML}{A94343}
+\definecolor{ThmBg}{HTML}{FBF2F1}
+\definecolor{CorBlue}{HTML}{426B82}
+\definecolor{CorBg}{HTML}{F1F5F8}
+\definecolor{RemarkGray}{HTML}{68757C}
+\definecolor{RemarkBlue}{HTML}{3B6EA5}
+\definecolor{RemarkBg}{HTML}{F2F6FB}
+\definecolor{ProofRed}{HTML}{B33C3C}
+
+% Основной текст — чистый чёрный: максимальный контраст при печати и на экране.
+% Цвет Ink остаётся для заголовков и акцентов.
+\color{black}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+
+% Тематическая глава: заголовок без номера, но с записью в оглавлении.
+% Важно: \coursechapter не увеличивает и не сбрасывает счётчик вопросов.
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\bfseries\color{Ink}}
+  {}
+  {0pt}
+  {\titlerule[0.6pt]\vspace{1.1ex}\LARGE}
+\titlespacing*{\chapter}{0pt}{-5pt}{26pt}
+
+% Переключатель черты-разделителя перед первым вопросом главы.
+% По умолчанию у первого вопроса главы черты нет; чтобы вернуть её,
+% раскомментируйте строку после определения переключателя.
+\newif\iffirstquestionrule
+\firstquestionrulefalse
+% \firstquestionruletrue
+\newif\iffirstquestioninchapter
+\firstquestioninchaptertrue
+
+\newcommand{\coursechapter}[1]{%
+  \chapter*{#1}%
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}%
+  \global\firstquestioninchaptertrue
+}
+
+% Каждый экзаменационный вопрос — \section.
+% Номер не включает номер главы: счётчик section идёт сквозным образом
+% через все тематические главы.
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{Ink}}
+  {\S\,\thesection}
+  {0.75em}
+  {}
+\titlespacing*{\section}{0pt}{22pt}{11pt}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{Ink}}
+  {\thesubsection}
+  {0.7em}
+  {}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+
+% Первый аргумент — стабильный машинный ключ, второй — видимое название.
+% Номер параграфа вычисляется LaTeX и не записывается вручную.
+% Перед заголовком ставится тонкая черта-разделитель между параграфами.
+\newcommand{\examquestionrule}{%
+  \par\vspace{10pt}%
+  {\color{Ink}\hrule height 0.4pt}%
+  \vspace{-12pt}%
+}
+\newcommand{\examquestion}[2]{%
+  \iffirstquestioninchapter
+    \global\firstquestioninchapterfalse
+    \iffirstquestionrule
+      \examquestionrule
+    \fi
+  \else
+    \examquestionrule
+  \fi
+  \section{#2}\label{q:#1}%
+}
+
+% Колонтитулы
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\rightmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{\S\,\thesection\quad #1}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Определения и теоремы имеют отдельные счётчики внутри экзаменационного
+% вопроса, поэтому нумерация определений не влияет на нумерацию теорем.
+% Первый объект каждого типа в вопросе 1 получает номер 1.1,
+% следующий — 1.2 и т. д.
+\newtcbtheorem[number within=section]{definition}{Определение}{%
+  enhanced,breakable,
+  colback=DefBg,colframe=DefGreen,colbacktitle=DefGreen,coltitle=white,
+  fonttitle=\bfseries,boxrule=0.45pt,
+  borderline west={2pt}{0pt}{DefGreen},
+  arc=1mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=9pt,after skip=9pt,
+  separator sign={.}
+}{def}
+
+\newtcbtheorem[number within=section]{theorem}{Теорема}{%
+  enhanced,breakable,
+  colback=ThmBg,colframe=ThmRed,colbacktitle=ThmRed,coltitle=white,
+  fonttitle=\bfseries,boxrule=0.45pt,
+  borderline west={2pt}{0pt}{ThmRed},
+  arc=1mm,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=9pt,after skip=9pt,
+  separator sign={.}
+}{thm}
+
+% Следствие нумеруется отдельно для каждой родительской теоремы.
+% Сигнатура: \begin{corollary}{<theorem-key>}{<corollary-key>} ...
+% Первый ключ ссылается на theorem, второй создаёт собственную метку cor:... .
+% Например, если родительская теорема имеет номер 1.2, заголовок будет
+% «Следствие 1 теоремы 1.2»; следующее следствие той же теоремы — номер 2.
+\newtcolorbox{corollarybox}[1]{%
+  enhanced,breakable,
+  colback=CorBg,colframe=CorBlue,colbacktitle=CorBlue,coltitle=white,
+  fonttitle=\bfseries,boxrule=0.4pt,
+  borderline west={1.7pt}{0pt}{CorBlue},
+  arc=1mm,left=2.5mm,right=2.5mm,top=1.3mm,bottom=1.3mm,
+  before skip=8pt,after skip=8pt,
+  title={#1}
+}
+\makeatletter
+\newcommand{\stepcorollarycounter}[1]{%
+  \@ifundefined{c@corollary@#1}{\newcounter{corollary@#1}}{}%
+  \refstepcounter{corollary@#1}%
+}
+\newcommand{\thecorollarycounter}[1]{%
+  \csname thecorollary@#1\endcsname
+}
+\makeatother
+\newenvironment{corollary}[2]{%
+  \stepcorollarycounter{#1}%
+  \begin{corollarybox}{Следствие \thecorollarycounter{#1} теоремы \ref{thm:#1}}%
+  \label{cor:#2}%
+}{%
+  \end{corollarybox}%
+}
+
+% Замечание без нумерации; заголовок можно уточнить опцией title.
+\newtcolorbox{remark}[1][]{%
+  enhanced,breakable,
+  colback=RemarkBg,colframe=RemarkBg,
+  boxrule=0pt,borderline west={1.7pt}{0pt}{RemarkBlue},
+  coltitle=RemarkBlue,fonttitle=\bfseries,
+  title={Замечание},
+  arc=0mm,left=2.5mm,right=2.5mm,top=1.3mm,bottom=1.3mm,
+  before skip=8pt,after skip=8pt,
+  #1
+}
+
+% Дополнительная информация: необязательный вспомогательный материал.
+% В отличие от замечания, набирается более мелким курсивом и имеет более
+% светлое оформление. Не использовать для условий или шагов основного доказательства.
+\definecolor{AdditionalGray}{HTML}{929B9F}
+\definecolor{AdditionalBg}{HTML}{FAFAFA}
+\newtcolorbox{additionalinfo}[1][]{%
+  enhanced,breakable,
+  colback=AdditionalBg,colframe=AdditionalBg,
+  boxrule=0pt,borderline west={1.2pt}{0pt}{AdditionalGray},
+  coltitle=RemarkGray,fonttitle=\small\bfseries,
+  fontupper=\footnotesize\itshape,
+  title={Дополнительная информация},
+  arc=0mm,left=2.5mm,right=2.5mm,top=1.4mm,bottom=1.4mm,
+  before skip=7pt,after skip=7pt,
+  #1
+}
+
+% Доказательство: красный треугольник в начале и в конце.
+% Переопределяем окружение напрямую, чтобы Babel не сбрасывал маркер заголовка.
+\makeatletter
+\renewenvironment{proof}[1][Доказательство]{%
+  \par
+  \pushQED{\qed}%
+  \normalfont
+  \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep
+        \itshape
+        \textcolor{ProofRed}{\(\blacktriangleright\)}\enspace
+        #1\@addpunct{.}]%
+  \ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
+\renewcommand{\qedsymbol}{\textcolor{ProofRed}{\(\blacktriangleleft\)}}
+
+% Полезные обозначения
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\mes}{mes}
+
+% Нумеровать формулы внутри экзаменационного вопроса.
+\numberwithin{equation}{section}

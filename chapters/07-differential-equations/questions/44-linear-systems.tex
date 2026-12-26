@@ -1,0 +1,359 @@
+% Один файл = один экзаменационный вопрос.
+% Не вводите номера вручную: их формирует LaTeX.
+\examquestion{linear-systems}{Системы линейных дифференциальных уравнений}
+
+\begin{definition}{Система линейных дифференциальных уравнений}{linear-system}
+  \textbf{Системой линейных дифференциальных уравнений} называют систему
+  \[
+    \begin{cases}
+      y_1'=a_{11}(x)y_1+\cdots+a_{1n}(x)y_n+f_1(x),\\
+      \hphantom{y_1'=a_{11}(x)y_1}\ \vdots\\
+      y_n'=a_{n1}(x)y_1+\cdots+a_{nn}(x)y_n+f_n(x).
+    \end{cases}
+  \]
+  В матричном виде она записывается как
+  \[
+    \vec y \, '=A(x)\vec y+\vec f(x),
+    \qquad
+    \vec y=
+    \begin{pmatrix}
+      y_1\\ \vdots\\ y_n
+    \end{pmatrix}.
+  \]
+  Если \(\vec f(x)\equiv\vec0\), систему называют \textbf{однородной}.
+  Ниже рассматривается случай матрицы \(A\) с постоянными коэффициентами.
+\end{definition}
+
+\begin{definition}{Решение системы}{system-solution}
+  \textbf{Решением} системы на промежутке \(I\) называют вектор-функцию
+  \(\vec y(x)\), для которой
+  \[
+    \vec y \, '(x)=A(x)\vec y(x)+\vec f(x)\qquad (x\in I).
+  \]
+\end{definition}
+
+\begin{definition}{Фундаментальная система решений и фундаментальная матрица}{fundamental-system-matrix}
+  \textbf{Фундаментальной системой решений} (ФСР) однородной системы называют
+  любые \(n\) линейно независимых решений
+  \(\vec y_1(x),\dots,\vec y_n(x)\).
+  Матрицу
+  \[
+    \Phi(x)=\bigl(\vec y_1(x),\dots,\vec y_n(x)\bigr),
+  \]
+  столбцы которой являются этими решениями, называют
+  \textbf{фундаментальной матрицей} системы.
+\end{definition}
+
+\begin{theorem}{Общее решение однородной линейной системы}{general-solution-homogeneous-system}
+  Пусть \(\vec y_1,\dots,\vec y_n\) --- ФСР однородной системы
+  \(\vec y \, '=A(x)\vec y\) на промежутке \(I\). Тогда её общее решение имеет вид
+  \[
+    \vec y=C_1\vec y_1(x)+\cdots+C_n\vec y_n(x)
+    =\Phi(x)\vec C,
+    \qquad
+    \vec C=
+    \begin{pmatrix}
+      C_1\\ \vdots\\ C_n
+    \end{pmatrix},
+  \]
+  где \(C_1,\dots,C_n\) --- произвольные постоянные.
+\end{theorem}
+
+\section*{Однородные системы с постоянными коэффициентами}
+\subsection*{Матричный метод}
+
+\begin{definition}{Характеристическое уравнение системы}{characteristic-equation-system}
+  \textbf{Характеристическим уравнением} системы \(\vec y \, '=A\vec y\)
+  называют уравнение
+  \[
+    \det(A-\lambda E)=0,
+  \]
+  где \(E\) --- единичная матрица. 
+  
+  Его корни называют \textbf{собственными
+  значениями} матрицы \(A\). Ненулевой вектор \(\vec h\), для которого
+  \[
+    A\vec h=\lambda\vec h,
+  \]
+  называют \textbf{собственным вектором}, отвечающим собственному значению
+  \(\lambda\).
+\end{definition}
+
+Вектор-функция \(\vec y=\vec h e^{\lambda x}\) с \(\vec h\ne0\) является
+решением системы тогда и только тогда, когда \(\lambda\) --- собственное
+значение матрицы \(A\), а \(\vec h\) --- отвечающий ему собственный вектор.
+Действительно, подстановка в систему даёт
+\[
+  \lambda\vec h e^{\lambda x}=A\vec h e^{\lambda x}
+  \quad\Longleftrightarrow\quad
+  A\vec h=\lambda\vec h.
+\]
+
+\begin{remark}[title=\textbf{Алгоритм построения ФСР и общего решения матричным методом}]
+\begin{enumerate}
+  \item Найти все собственные значения матрицы \(A\) с учётом кратностей.
+  \item Для каждого собственного значения найти собственные векторы.
+  \item Если все собственные значения различны и вещественны, каждый
+    собственный вектор \(\vec h_i\) даёт решение
+    \(e^{\lambda_i x}\vec h_i\). Эти \(n\) решений образуют ФСР, и в общее
+    решение входят слагаемые
+    \[
+      C_1e^{\lambda_1x}\vec h_1+\cdots+C_ne^{\lambda_nx}\vec h_n.
+    \]
+  \item Если среди различных собственных значений есть комплексные, для
+    пары \(\alpha\pm i\beta\) достаточно взять собственный вектор
+    \(\vec h\) для \(\alpha+i\beta\). Вещественная и мнимая части
+    \(e^{(\alpha+i\beta)x}\vec h\) дают два вещественных решения \(u_1\) и
+    \(u_2\); они входят в общее решение слагаемыми \(C_1u_1+C_2u_2\).
+  \item В общем случае для кратных корней применяется \textbf{метод Эйлера},
+    который в данном курсе не рассматривается.
+  \item Все найденные решения умножить на произвольные постоянные и сложить.
+\end{enumerate}
+\end{remark}
+
+\textbf{Пример 1.} Решим систему
+\[
+  \begin{cases}
+    y_1'=y_1+2y_2,\\
+    y_2'=2y_1+y_2.
+  \end{cases}
+\]
+Матрица системы
+\[
+  A=\begin{pmatrix}1&2\\2&1\end{pmatrix},
+\]
+её характеристическое уравнение
+\[
+  \det(A-\lambda E)=(1-\lambda)^2-4
+  =\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)=0.
+\]
+Для \(\lambda=3\) решаем
+\[
+  (A-3E)\vec h=0
+  \quad\Longleftrightarrow\quad
+  \begin{pmatrix}-2&2\\2&-2\end{pmatrix}
+  \begin{pmatrix}h_1\\h_2\end{pmatrix}=0
+  \quad\Longleftrightarrow\quad
+  h_1=h_2.
+\]
+Можно взять \(\vec h=\begin{pmatrix}1\\1\end{pmatrix}\). Для \(\lambda=-1\) аналогично:
+\[
+  (A+E)\vec h=0
+  \quad\Longleftrightarrow\quad
+  \begin{pmatrix}2&2\\2&2\end{pmatrix}
+  \begin{pmatrix}h_1\\h_2\end{pmatrix}=0
+  \quad\Longleftrightarrow\quad
+  h_1=-h_2,
+\]
+откуда \(\vec h=\begin{pmatrix}1\\-1\end{pmatrix}\). Им отвечают решения
+\(e^{3x}\begin{pmatrix}1\\1\end{pmatrix}\) и \(e^{-x}\begin{pmatrix}1\\-1\end{pmatrix}\). Соответственно, в общее решение
+входят слагаемые \(C_1e^{3x}\begin{pmatrix}1\\1\end{pmatrix}\) и \(C_2e^{-x}\begin{pmatrix}1\\-1\end{pmatrix}\):
+\[
+  \boxed{
+    \vec y=C_1e^{3x}
+    \begin{pmatrix}1\\1\end{pmatrix}
+    +C_2e^{-x}
+    \begin{pmatrix}1\\-1\end{pmatrix}
+  }.
+\]
+
+\newpage
+\textbf{Пример 2.} Решим систему
+\[
+  \begin{cases}
+    y_1'=-y_2,\\
+    y_2'=y_1.
+  \end{cases}
+\]
+Матрица
+\[
+  A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\]
+её характеристическое уравнение \(\lambda^2+1=0\) имеет корни
+\(\lambda=\pm i\). Для \(\lambda=i\) решаем
+\[
+  (A-iE)\vec h=0
+  \quad\Longleftrightarrow\quad
+  \begin{pmatrix}-i&-1\\1&-i\end{pmatrix}
+  \begin{pmatrix}h_1\\h_2\end{pmatrix}=0
+  \quad\Longleftrightarrow\quad
+  h_2=-ih_1.
+\]
+Выбирая \(h_1=1\), получаем \(\vec h=\begin{pmatrix}1\\-i\end{pmatrix}\). По формуле Эйлера
+\[
+  e^{ix}\begin{pmatrix}1\\-i\end{pmatrix}= (\cos x + i\sin x)\begin{pmatrix}1\\-i\end{pmatrix}= \begin{pmatrix}\cos x+i\sin x\\\sin x-i\cos x\end{pmatrix}
+  = \begin{pmatrix}\cos x\\\sin x\end{pmatrix} + i \cdot \begin{pmatrix}\sin x\\-\cos x\end{pmatrix}
+\]
+Вещественная (слагаемые, не умножаемые на \(i\)) и мнимая (слагаемые, умножаемые на \(i\)) части дают решения
+\(\begin{pmatrix}\cos x\\\sin x\end{pmatrix}\) и \(\begin{pmatrix}\sin x\\-\cos x\end{pmatrix}\). Соответственно, в общее
+решение входят слагаемые
+\(C_1\begin{pmatrix}\cos x\\\sin x\end{pmatrix}\) и \(C_2\begin{pmatrix}\sin x\\-\cos x\end{pmatrix}\):
+\[
+  \boxed{
+    \vec y=C_1
+    \begin{pmatrix}\cos x\\\sin x\end{pmatrix}
+    +C_2
+    \begin{pmatrix}\sin x\\-\cos x\end{pmatrix}
+  }.
+\]
+
+\subsection*{Метод исключения}
+
+Cистему ЛДУ первого порядка можно свести к одному уравнению \(n\)-го
+порядка \textbf{методом исключения}.
+
+\begin{remark}[title=\textbf{Алгоритм метода исключения}]
+\begin{enumerate}
+  \item Выбрать одну неизвестную функцию, например \(y_1\), которую хотим
+    оставить.
+  \item Из уравнений системы выразить остальные функции и их производные
+    через \(y_1\) и её производные.
+  \item Подставлять эти выражения в оставшиеся уравнения и дифференцировать
+    столько раз, сколько нужно, пока не получится одно уравнение для
+    \(y_1\) порядка \(n\).
+  \item Решить полученное скалярное уравнение.
+  \item По найденной функции \(y_1\) восстановить остальные функции из
+    выражений, полученных на шаге 2.
+\end{enumerate}
+\end{remark}
+
+Если исходная система неоднородная, то для выбранной функции получится
+неоднородное уравнение; его решают теми же методами, что и одно уравнение.
+
+\textbf{Пример.} Решим методом исключения систему
+\[
+  \begin{cases}
+  y_1'=y_2,\\
+  y_2'=y_1.
+  \end{cases}
+\]
+Из первого уравнения
+\[
+  y_2=y_1'.
+\]
+Дифференцируя, получаем \(y_2'=y_1''\). Подставляем во второе уравнение:
+\[
+  y_1''=y_1
+  \quad\Longleftrightarrow\quad
+  y_1''-y_1=0.
+\]
+Характеристическое уравнение \(\lambda^2-1=0\) имеет корни \(\lambda=\pm1\),
+поэтому
+\[
+  y_1=C_1e^x+C_2e^{-x}.
+\]
+Возвращаемся к \(y_2\):
+\[
+  y_2=y_1'=C_1e^x-C_2e^{-x}.
+\]
+Общее решение системы:
+\[
+  \boxed{
+    y_1=C_1e^x+C_2e^{-x},
+    \qquad
+    y_2=C_1e^x-C_2e^{-x}
+  }
+\]
+или
+\[
+  \boxed{
+    \vec y = C_1e^x\begin{pmatrix}1\\1\end{pmatrix} + C_2e^{-x}\begin{pmatrix}1\\-1\end{pmatrix}
+  }
+\]
+
+\section*{Неоднородные системы}
+
+\begin{definition}{Неоднородная система}{inhomogeneous-system}
+  Систему
+  \[
+    \vec y \, '=A\vec y+\vec f(x),
+    \qquad \vec f(x)\not\equiv\vec0,
+  \]
+  называют \textbf{неоднородной}. Соответствующая система с нулевой правой
+  частью называется однородной.
+\end{definition}
+
+\begin{theorem}{Общее решение неоднородной линейной системы}{general-solution-inhomogeneous-system}
+  Пусть \(\vec y_{\text{одн}}\) --- общее решение однородной системы
+  \(\vec y \, '=A\vec y\), а \(\vec y_{\text{ч}}\) --- какое-либо решение
+  неоднородной системы \(\vec y \, '=A\vec y+\vec f(x)\). Тогда общее решение
+  неоднородной системы имеет вид
+  \[
+    \vec y=\vec y_{\text{одн}}+\vec y_{\text{ч}}.
+  \]
+\end{theorem}
+
+\begin{additionalinfo}[title={Дополнительно: как искать частное решение}]
+  В общем случае применяют метод вариации постоянных. Если \(\Phi(x)\) ---
+  фундаментальная матрица однородной системы, то частное решение ищут в виде
+  \[
+    \vec y=\Phi(x)\vec C(x),
+    \qquad
+    \vec C'(x)=\Phi^{-1}(x)\vec f(x).
+  \]
+  После интегрирования \(\vec C(x)\) подставляют в выражение для \(\vec y\).
+  Подробные алгоритмы и примеры этих методов в данном параграфе не приводятся.
+\end{additionalinfo}
+
+\newpage
+\section*{Задача Коши}
+
+\begin{definition}{Задача Коши для системы}{cauchy-problem-system}
+  Условие
+  \[
+    \vec y(x_0)=\vec y_0,
+    \qquad
+    \vec y_0=
+    \begin{pmatrix}
+      y_{10}\\ \vdots\\ y_{n0}
+    \end{pmatrix},
+  \]
+  называют \textbf{начальным условием}, а задачу о нахождении решения системы
+  \(\vec y \, '=A(x)\vec y+\vec f(x)\), удовлетворяющего этому условию, ---
+  \textbf{задачей Коши}.
+\end{definition}
+
+\begin{theorem}{Существование и единственность решения задачи Коши}{cauchy-existence-uniqueness-system}
+  Пусть матрица \(A(x)\) и вектор-функция \(\vec f(x)\) непрерывны на
+  промежутке \(I\). Тогда для любой точки \(x_0\in I\) и любого вектора
+  \(\vec y_0\) задача Коши имеет единственное решение, определённое на всём
+  промежутке \(I\).
+\end{theorem}
+
+\textbf{Пример.} Для системы из примера 1
+\[
+  \begin{cases}
+    y_1'=y_1+2y_2,\\
+    y_2'=2y_1+y_2.
+  \end{cases}
+\]
+найдём решение с начальными условиями
+\[
+  y_1(0)=1,\qquad y_2(0)=0.
+\]
+Общее решение:
+\[
+  \vec y=C_1e^{3x}
+    \begin{pmatrix}1\\1\end{pmatrix}
+    +C_2e^{-x}
+    \begin{pmatrix}1\\-1\end{pmatrix}
+\]
+\[
+  y_1=C_1e^{3x}+C_2e^{-x},
+  \qquad
+  y_2=C_1e^{3x}-C_2e^{-x}.
+\]
+При \(x=0\):
+\[
+  C_1+C_2=1,
+  \qquad
+  C_1-C_2=0.
+\]
+Отсюда \(C_1=C_2=\frac12\). Следовательно,
+\[
+  \boxed{
+    y_1=\frac12\bigl(e^{3x}+e^{-x}\bigr),
+    \qquad
+    y_2=\frac12\bigl(e^{3x}-e^{-x}\bigr)
+  }.
+\]
