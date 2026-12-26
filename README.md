@@ -111,4 +111,24 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 make example
 ```
 
+### Предпросмотр отдельной главы
+
+Для каждой существующей тематической главы есть автономный корневой файл
+`preview-<topic>.tex`. Он подключает общую преамбулу и только эту главу, не
+собирая остальные главы и `main.tex`. Сейчас это
+`preview-03-multiple-integrals.tex` и `preview-07-differential-equations.tex`.
+
+- В TeXstudio откройте `chapter.tex` или файл вопроса нужной главы и нажмите
+  `F5`: magic comment `% !TeX root = ../../preview-<topic>.tex` направит сборку
+  в соответствующий preview-файл, а готовый PDF откроется во встроенном
+  просмотрщике.
+- Все превью сразу из терминала: `make preview`.
+- Полная сборка `main.tex` выполняется отдельно (откройте `main.tex` и нажмите
+  `F5` или запустите команду выше).
+
+При добавлении новой главы создайте для неё `preview-<topic>.tex` по образцу
+существующих, добавьте строку `% !TeX root = ../../preview-<topic>.tex` в
+`chapter.tex` и файлы вопросов и включите новую главу в цель `preview` в
+`Makefile`.
+
 Сборка рассчитана на pdfLaTeX и стандартные шрифты Computer Modern.

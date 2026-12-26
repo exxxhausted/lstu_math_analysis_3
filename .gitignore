@@ -15,6 +15,7 @@
 # Generated PDFs
 /main.pdf
 /example/main.pdf
+/preview-*.pdf
 
 # OCR/build working directories
 /build/
