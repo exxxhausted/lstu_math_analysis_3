@@ -26,7 +26,7 @@
     \end{enumerate}
   \end{definition}
 
-  Множество всевозможных многоугольный тел обозначим $\mathscr{P}$ ($P$-красивое).
+  Множество всевозможных многоугольных фигур обозначим $\mathscr{P}$ ($P$-красивое).
 
   Для ограниченного множества $E\subset\R^2$ рассмотрим все многоугольные
   фигуры $P\in \mathscr{P}$, содержащиеся в $E$, и все многоугольные фигуры $Q\in \mathscr{P}$,
@@ -146,7 +146,7 @@ $X=(x_1,\dots,x_n)\in\R^n$. Функцию $f$ считаем ограничен
 
 \begin{definition}{Интегральная сумма}{integral-sum}
   Пусть $\tau=\{D_1,\dots,D_N\}$ --- разбиение области $D$, а
-  $\xi = \{\xi_i\}_{i=1}^{n}, \xi_i \in D_i$ --- произвольно выбранные точки. Число
+  $\xi = \{\xi_i\}_{i=1}^{N}, \xi_i \in D_i$ --- произвольно выбранные точки. Число
   \[
     \sigma_\tau(f;\xi)
       =\sum_{i=1}^{N}f(\xi_i)\,\mu(D_i)
@@ -157,9 +157,9 @@ $X=(x_1,\dots,x_n)\in\R^n$. Функцию $f$ считаем ограничен
 
 \begin{definition}{Кратный интеграл}{multiple-integral}
   Число $I$ называют \textbf{пределом интегральных сумм} при
-  $|\tau|\to0$, 
+  $|\tau|\to0$, если для любого $\eps>0$ существует $\delta>0$ такое, что при любом разбиении $\tau$ области $D$ с параметром разбиения $|\tau|<\delta$ и любом наборе точек $\xi$ на частичных областях, выполняется неравенство $|\sigma_\tau(f;\xi)-I\bigr|<\eps$:
   \[
-  \forall \eps>0 \quad \exists \delta>0: \quad (\forall \tau_D,\  \xi,\ |\tau|<\delta) \quad \Rightarrow \quad \bigl|\sigma_\tau(f;X_1,\dots,X_N)-I\bigr|<\eps
+  \forall \eps>0 \quad \exists \delta>0: \quad \forall (\tau,\  \xi),\ |\tau|<\delta \quad \Rightarrow \quad \bigl|\sigma_\tau(f;\xi)-I\bigr|<\eps
   \]
 
   Если такой конечный предел существует, то функцию $f$ называют

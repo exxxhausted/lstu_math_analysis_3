@@ -3,10 +3,10 @@
 % Не вводите номера вручную: их формирует LaTeX.
 \examquestion{multiple-integral-properties}{Свойства кратных интегралов}
 
-Далее $D$ --- кубируемая область в $\R^n$, $\mu(D)$ --- её $n$-мерный
-объём, а $f,g:D\to\R$ --- ограниченные функции. 
+Далее $D$ --- измеримая область в $\R^n$, $\mu(D)$ --- её мера Жордана ($n$-мерный
+объём), а $f,g:D\to\R$ --- ограниченные функции. 
 
-\begin{theorem}{Cвойства кратного интеграла}{integral-properties}
+\begin{theorem}{Свойства кратного интеграла}{integral-properties}
   \begin{enumerate}
   	\item 
   	  Мера области $D$:
@@ -60,7 +60,7 @@
   точка $\xi\in D$, для которой $c=f(\xi)$.
 \end{theorem}
 
-\begin{corollary}{mean-value}{}
+\begin{corollary}{mean-value}{mean-value-constant}
   В частности, при $g\equiv1$ и $\mu(D)>0$ формула~\eqref{eq:mean-value}
   принимает вид
   \[

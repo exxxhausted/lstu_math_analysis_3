@@ -123,10 +123,10 @@
   
   Перейдем к пределу $|\tau|\to0$. Тогда:
   \[
-  \lim_{|\tau|\to0}\sum_{i=1}^{n}\sum_{j=1}^{m} m_{ij}\,\Delta x_i\,\Delta y_j = \lim_{|\tau|\to0} \sum_{k=1}^{n\times m}m_k\mu(P_k) = \lim_{|\tau|\to0} s_{\tau}
+  \lim_{|\tau|\to0}\sum_{i=1}^{n}\sum_{j=1}^{m} m_{ij}\,\Delta x_i\,\Delta y_j = \lim_{|\tau|\to0} \sum_{k=1}^{n\cdot m}m_k\mu(P_k) = \lim_{|\tau|\to0} s_{\tau}
   \]
   \[
-  \lim_{|\tau|\to0}\sum_{i=1}^{n}\sum_{j=1}^{m} M_{ij}\,\Delta x_i\,\Delta y_j = \lim_{|\tau|\to0} \sum_{k=1}^{n\times m}M_k\mu(P_k) = \lim_{|\tau|\to0} S_{\tau}
+  \lim_{|\tau|\to0}\sum_{i=1}^{n}\sum_{j=1}^{m} M_{ij}\,\Delta x_i\,\Delta y_j = \lim_{|\tau|\to0} \sum_{k=1}^{n\cdot m}M_k\mu(P_k) = \lim_{|\tau|\to0} S_{\tau}
   \]
   \[
   \lim_{|\tau|\to0}\sum_{i=1}^{n} I(\xi_i)\,\Delta x_i= \lim_{|\lambda|\to0} \sigma_{\lambda}^{I}(\xi_1, \dots, \xi_n)
@@ -138,12 +138,15 @@
   \] 
   
   Так как пределы левой и правой частей тройного неравенства \eqref{eq:squeeze} существуют и равны, то существует и центральный предел (как видно выше, это предел интегральных сумм, построенных по функции $I$, разбиению $\lambda$ оси $x$ и набору точек $\{\xi_i\}_{i=1}^n$). Этот предел равен 
-  \[
-   \lim_{|\lambda|\to0} \sigma_{\lambda}^{I}(\xi_1, \dots, \xi_n) =
-   \int_{a}^{b} I(x)\dd x=\int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y =  
-   \lim_{|\tau|\to0} S_{\tau} = \lim_{|\tau|\to0} s_{\tau} =
-   \iint_{P} f(x, y) \dd x \dd y
-  \]
+
+  \begin{align*}
+  	\lim_{|\lambda|\to0}\sigma_{\lambda}^{I}(\xi_1,\dots,\xi_n)
+  	&= \int_{a}^{b} I(x)\dd x
+  	= \int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y =\\
+  	&= \lim_{|\tau|\to0} S_{\tau}
+  	= \lim_{|\tau|\to0} s_{\tau}
+  	= \iint_{P} f(x,y)\dd x\dd y .
+  \end{align*}
  
   В конечном итоге, приходим к равенству:
   \[
@@ -241,7 +244,7 @@
       0, & (x,y)\in P\setminus D .
     \end{cases}
   \]
-  По определению двойного интеграла, функция $F$ интегрируема в $P$,
+  Так как $P$ - измерима, а $f$ - интегрируема, то, в силу аддитивности интеграла, функция $F$ интегрируема в $P$,
   причём
   \[
     \iint_{P} F(x,y)\dd x\dd y=\iint_{D} f(x,y)\dd x\dd y .
