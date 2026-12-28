@@ -95,12 +95,6 @@
   {\titlerule[0.6pt]\vspace{1.1ex}\LARGE}
 \titlespacing*{\chapter}{0pt}{-5pt}{26pt}
 
-% Переключатель черты-разделителя перед первым вопросом главы.
-% По умолчанию у первого вопроса главы черты нет; чтобы вернуть её,
-% раскомментируйте строку после определения переключателя.
-\newif\iffirstquestionrule
-\firstquestionrulefalse
-% \firstquestionruletrue
 \newif\iffirstquestioninchapter
 \firstquestioninchaptertrue
 
@@ -132,26 +126,28 @@
 
 % Первый аргумент — стабильный машинный ключ, второй — видимое название.
 % Номер параграфа вычисляется LaTeX и не записывается вручную.
-% Перед заголовком ставится тонкая черта-разделитель между параграфами.
-% Отступ вокруг черты-разделителя между экзаменационными вопросами.
-% Величина задаётся одним параметром, поэтому отступы сверху и снизу
-% от черты остаются одинаковыми. После черты вычитается высота заголовка
-% над строкой, чтобы визуальный зазор до букв был таким же, как до черты.
+%
+% Разделение экзаменационных вопросов:
+% \questionnewpagefalse — заметный вертикальный отступ между вопросами;
+% \questionnewpagetrue  — каждый следующий вопрос начинается с новой страницы.
+\newif\ifquestionnewpage
+\questionnewpagefalse
+% Для перехода к новой странице перед каждым вопросом раскомментируйте:
+% \questionnewpagetrue
 \newlength{\examquestionsep}
 \setlength{\examquestionsep}{32pt}
-\newcommand{\examquestionrule}{%
-  \par\addvspace{\examquestionsep}%
-  {\color{Ink}\hrule height 0.4pt}%
-  \nobreak\vspace{\dimexpr\examquestionsep-4pt\relax}%
+\newcommand{\examquestionbreak}{%
+  \ifquestionnewpage
+    \clearpage
+  \else
+    \par\addvspace{\examquestionsep}%
+  \fi
 }
 \newcommand{\examquestion}[2]{%
   \iffirstquestioninchapter
     \global\firstquestioninchapterfalse
-    \iffirstquestionrule
-      \examquestionrule
-    \fi
   \else
-    \examquestionrule
+    \examquestionbreak
   \fi
   \section{#2}\label{q:#1}%
 }
