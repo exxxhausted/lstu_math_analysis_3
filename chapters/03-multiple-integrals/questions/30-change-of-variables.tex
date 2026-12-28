@@ -1,0 +1,101 @@
+% !TeX root = ../../preview-03-multiple-integrals.tex
+% Один файл = один экзаменационный вопрос.
+% Не вводите номера вручную: их формирует LaTeX.
+\examquestion{change-of-variables-double-integral}{Замена переменных в двойном интеграле}
+
+\section*{Преобразование области и якобиан}
+
+Пусть $G$ --- измеримая по Жордану область в плоскости координат $(u,v)$,
+а $D$ --- область в плоскости $(x,y)$. Рассмотрим преобразование
+\begin{equation}
+  x=x(u,v),\qquad y=y(u,v),\qquad (u,v)\in G,
+  \label{eq:coordinate-transformation}
+\end{equation}
+переводящее $G$ в $D$. Будем считать, что функции $x(u,v)$ и $y(u,v)$
+имеют в $G$ непрерывные частные производные первого порядка.
+
+\begin{definition}{Якобиан преобразования}{jacobian-transformation}
+  \textbf{Якобианом} (определителем Якоби) преобразования
+  \eqref{eq:coordinate-transformation} называют определитель
+  \[
+    J(u,v)
+      =\frac{\partial(x,y)}{\partial(u,v)}
+      =\begin{vmatrix}
+         x_u(u,v) & x_v(u,v)\\
+         y_u(u,v) & y_v(u,v)
+       \end{vmatrix}.
+  \]
+\end{definition}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.0, every node/.style={font=\small}]
+    % Область G в координатах (u,v)
+    \draw[->] (0,0) -- (2.7,0) node[below] {$u$};
+    \draw[->] (0,0) -- (0,2.7) node[left] {$v$};
+    \fill[CorBlue!12] (1.4,1.35) ellipse (0.85 and 0.65);
+    \draw[thick, Ink] (1.4,1.35) ellipse (0.85 and 0.65);
+    \node at (1.4,1.35) {$G$};
+
+    % Стрелка преобразования
+    \draw[->, thick, Accent] (2.9,1.4) -- (4.5,1.4)
+      node[midway, above] {$T$};
+    \node[align=center] at (3.7,0.95)
+      {$x=x(u,v)$\\$y=y(u,v)$};
+
+    % Область D в координатах (x,y)
+    \begin{scope}[shift={(5.4,0)}]
+      \draw[->] (0,0) -- (2.7,0) node[below] {$x$};
+      \draw[->] (0,0) -- (0,2.7) node[left] {$y$};
+      \fill[CorBlue!12] (1.4,1.35) ellipse (0.85 and 0.65);
+      \draw[thick, Ink] (1.4,1.35) ellipse (0.85 and 0.65);
+      \node at (1.4,1.35) {$D$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Преобразование $T:(u,v)\mapsto\bigl(x(u,v),y(u,v)\bigr)$
+    переводит область $G$ в область $D$.}
+  \label{fig:change-of-variables-map}
+\end{figure}
+
+\section*{Формула замены переменных}
+
+\begin{theorem}{Замена переменных в двойном интеграле}{double-integral-change-of-variables}
+  Пусть преобразование \eqref{eq:coordinate-transformation} взаимно
+  однозначно переводит область $G$ в область $D$, функции $x(u,v)$ и
+  $y(u,v)$ имеют в $G$ непрерывные частные производные первого порядка и
+  \[
+    J(u,v)=\frac{\partial(x,y)}{\partial(u,v)}\ne0
+    \qquad \bigl((u,v)\in G\bigr).
+  \]
+  Тогда для любой интегрируемой в $D$ функции $f(x,y)$ функция
+  $f\bigl(x(u,v),y(u,v)\bigr)|J(u,v)|$ интегрируема в $G$ и
+  \begin{equation}
+    \iint_D f(x,y)\dd x\dd y
+    =
+    \iint_G f\bigl(x(u,v),y(u,v)\bigr)\,|J(u,v)|\dd u\dd v.
+    \label{eq:change-of-variables-double}
+  \end{equation}
+\end{theorem}
+
+\begin{remark}[title={О знаке якобиана}]
+  В формуле \eqref{eq:change-of-variables-double} стоит модуль якобиана.
+  Если $J(u,v)>0$ в области $G$, то знак модуля можно опустить. При
+  $J(u,v)<0$ преобразование меняет ориентацию, поэтому модуль существенен.
+\end{remark}
+
+\begin{remark}[title={Геометрический смысл}]
+  Модуль якобиана $|J(u,v)|$ задаёт коэффициент растяжения площади при
+  переходе от координат $(u,v)$ к координатам $(x,y)$, а выражение
+  $|J(u,v)|\dd u\dd v$ называют элементом площади в координатах $(u,v)$.
+  В частности, при $f\equiv1$ из \eqref{eq:change-of-variables-double}
+  получаем
+  \[
+    \mu(D)=\iint_G |J(u,v)|\dd u\dd v .
+  \]
+\end{remark}
+
+\begin{additionalinfo}[title={Ослабление условий}]
+  Условия взаимной однозначности преобразования и необращения якобиана в
+  нуль можно ослабить: они могут нарушаться на множестве двумерной меры
+  нуль, и формула замены переменных при этом сохраняется.
+\end{additionalinfo}
