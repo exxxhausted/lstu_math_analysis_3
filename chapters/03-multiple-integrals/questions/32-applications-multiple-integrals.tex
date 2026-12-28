@@ -1,0 +1,397 @@
+% !TeX root = ../../preview-03-multiple-integrals.tex
+% Один файл = один экзаменационный вопрос.
+% Не вводите номера вручную: их формирует LaTeX.
+\examquestion{applications-multiple-integrals}{Геометрические и физические приложения кратных интегралов}
+
+\section*{Геометрические приложения}
+
+\subsection*{Вычисление площади в $\mathbb{R}^2$}
+
+Площадь плоской области $D$ равна
+\[
+  S(D)=\iint_D\dd S.
+\]
+
+\subsection*{Вычисление объема в $\mathbb{R}^3$}
+
+\begin{definition}{Элементарная область}{elementary-domain}
+  Область $D$ на плоскости назовём \textbf{элементарной относительно
+  оси $Ox$}, если
+  \[
+    D=\bigl\{(x,y):a\le x\le b,\ y_1(x)\le y\le y_2(x)\bigr\},
+  \]
+  где функции $y_1(x)$ и $y_2(x)$ непрерывны и $y_1(x)\le y_2(x)$.
+
+  \medskip
+  Область $\Omega\subset\R^3$ назовём \textbf{элементарной относительно
+  	оси $Oz$}, если
+  \[
+    \Omega
+      =\bigl\{(x,y,z):(x,y)\in D,\
+        z_1(x,y)\le z\le z_2(x,y)\bigr\},
+  \]
+  где $D$ --- измеримая область на плоскости $Oxy$, а функции
+  $z_1(x,y)$ и $z_2(x,y)$ непрерывны в $D$ и
+  $z_1(x,y)\le z_2(x,y)$.
+
+  \medskip
+  Аналогично определяются элементарные области относительно других
+  координатных осей.
+\end{definition}
+
+У элементарной относительно оси $Oz$ области проекция на плоскость $Oxy$
+равна $D$:
+для каждой точки $(x,y)\in D$ прямая, параллельная оси $Oz$, пересекает
+$\Omega$ по отрезку $[z_1(x,y),z_2(x,y)]$, а при $(x,y)\notin D$ такого
+отрезка нет.
+
+На рисунке~\ref{fig:standard-z-domain} схематически изображена такая
+область с двумя криволинейными ограничивающими поверхностями; справа
+показана её круглая проекция.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.4, every node/.style={font=\small}]
+    % Объём над круглой проекцией с центром в начале координат
+    \begin{scope}[declare function={
+      px(\r,\t)=3.0+\r*(-0.55*cos(\t)+1.00*sin(\t));
+      py(\r,\t,\h)=1.25+0.85*\h-\r*0.38*cos(\t);
+    }]
+      % Оси: Ox направлена к наблюдателю, Oy ⟂ Oz
+      \draw[->, thick, Ink] (3.0,1.25) -- (2.23,0.72) node[below left] {$x$};
+      \draw[->, thick, Ink] (3.0,1.25) -- (4.55,1.25) node[right] {$y$};
+
+      % Проекция D — круг в плоскости Oxy
+      \fill[CorBlue!12]
+        plot[domain=0:360,samples=80]
+          ({px(1,\x)},{py(1,\x,0)})
+        -- cycle;
+      \draw[dashed, thick, Ink]
+        plot[domain=0:360,samples=80]
+          ({px(1,\x)},{py(1,\x,0)})
+        -- cycle;
+
+      % Цилиндрическая боковая поверхность
+      \fill[Accent!10, fill opacity=0.55]
+        plot[domain=298.8:118.8,samples=80]
+          ({px(1,\x)},{py(1,\x,1.35)})
+        -- plot[domain=118.8:-61.2,samples=80]
+          ({px(1,\x)},{py(1,\x,0.45)})
+        -- cycle;
+
+      % Нижняя криволинейная поверхность
+      \foreach \k in {20,...,1} {
+        \pgfmathsetmacro{\rr}{\k/20}
+        \pgfmathsetmacro{\zz}{0.45*\rr*\rr}
+        \fill[CorBlue!18]
+          plot[domain=0:360,samples=60]
+            ({px(\rr,\x)},{py(\rr,\x,\zz)})
+          -- cycle;
+      }
+
+      % Верхняя криволинейная поверхность
+      \foreach \k in {20,...,1} {
+        \pgfmathsetmacro{\rr}{\k/20}
+        \pgfmathsetmacro{\zz}{1.35+0.60*(1-\rr*\rr)}
+        \fill[ThmRed!13]
+          plot[domain=0:360,samples=60]
+            ({px(\rr,\x)},{py(\rr,\x,\zz)})
+          -- cycle;
+      }
+
+      % Координатные линии на нижней поверхности
+      \foreach \rr in {0.3,0.6,0.85,1} {
+        \pgfmathsetmacro{\zz}{0.45*\rr*\rr}
+        \draw[CorBlue!65, thin]
+          plot[domain=0:360,samples=55]
+            ({px(\rr,\x)},{py(\rr,\x,\zz)})
+          -- cycle;
+      }
+      \foreach \ang in {0,45,...,315} {
+        \draw[CorBlue!45, thin]
+          plot[domain=0:1,samples=20]
+            ({px(\x,\ang)},{py(\x,\ang,0.45*\x*\x)});
+      }
+
+      % Координатные линии на верхней поверхности
+      \foreach \rr in {0.3,0.6,0.85,1} {
+        \pgfmathsetmacro{\zz}{1.35+0.60*(1-\rr*\rr)}
+        \draw[Accent!60, thin]
+          plot[domain=0:360,samples=55]
+            ({px(\rr,\x)},{py(\rr,\x,\zz)})
+          -- cycle;
+      }
+      \foreach \ang in {0,45,...,315} {
+        \draw[Accent!45, thin]
+          plot[domain=0:1,samples=20]
+            ({px(\x,\ang)},
+             {py(\x,\ang,1.35+0.60*(1-\x*\x))});
+      }
+
+      % Границы цилиндрической поверхности
+      \draw[thick, Ink]
+        plot[domain=0:360,samples=80]
+          ({px(1,\x)},{py(1,\x,0.45)})
+        -- cycle;
+      \draw[thick, Accent]
+        plot[domain=0:360,samples=80]
+          ({px(1,\x)},{py(1,\x,1.35)})
+        -- cycle;
+      \draw[thick, Ink]
+        ({px(1,118.8)},{py(1,118.8,0.45)})
+        -- ({px(1,118.8)},{py(1,118.8,1.35)});
+      \draw[thick, Ink]
+        ({px(1,298.8)},{py(1,298.8,0.45)})
+        -- ({px(1,298.8)},{py(1,298.8,1.35)});
+      \foreach \ang in {300,330,0,30,60,90} {
+        \draw[Accent!35, thin]
+          ({px(1,\ang)},{py(1,\ang,0.45)})
+          -- ({px(1,\ang)},{py(1,\ang,1.35)});
+      }
+
+      % Начало координат и подписи
+      \draw[dashed, thick, Ink, opacity=0.5] (3.0,1.25) -- (3.0,2.92);
+      \draw[->, thick, Ink] (3.0,2.92) -- (3.0,3.20) node[left] {$z$};
+      \fill[Ink] (3.0,1.25) circle (1.5pt);
+      \node[below right, font=\footnotesize] at (3.0,1.25) {$O$};
+      \node at (3.90,3.12) {$z=z_2(x,y)$};
+      \node at (3.92,0.62) {$z=z_1(x,y)$};
+      \node at (4.18,1.75) {$\Omega$};
+      \node at (3.0,-0.05) {(а)};
+    \end{scope}
+
+    % Проекция D — круг
+    \begin{scope}[shift={(6.55,1.50)}]
+      \draw[->, thick, Ink] (-1.35,0) -- (1.35,0) node[below] {$x$};
+      \draw[->, thick, Ink] (0,-1.35) -- (0,1.35) node[left] {$y$};
+      \fill[CorBlue!18] (0,0) circle (1.05);
+      \draw[thick, Ink] (0,0) circle (1.05);
+      \node at (0,0) {$D$};
+      \node at (0,-1.75) {(б)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Элементарная относительно оси $Oz$ область $\Omega$
+    ограничена снизу и сверху криволинейными поверхностями
+    $z=z_1(x,y)$ и $z=z_2(x,y)$, а с боков --- цилиндрической
+    поверхностью. Справа изображена её проекция $D$, являющаяся кругом.}
+  \label{fig:standard-z-domain}
+\end{figure}
+
+\begin{additionalinfo}[title={О понижении кратности}]
+	Формула повторного интегрирования в общем случае лишь понижает
+	кратность интеграла на единицу. Это иллюстрирует формула сведения тройного интеграла к повторному. 
+\end{additionalinfo}
+
+\begin{theorem}{Фубини (о сведении тройного интеграла к повторному)}{fubini-triple}
+  Пусть область $\Omega$ элементарна относительно оси $Oz$,
+  функция $f(x,y,z)$ интегрируема в $\Omega$ и для каждого $(x,y)\in D$
+  существует интеграл
+  \[
+    \int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\dd z .
+  \]
+  Обозначим через $[c,d]$ проекцию $\Omega$ на ось $Oz$, а через
+  \[
+    \Omega(t)=\bigl\{(x,y)\in D:z_1(x,y)\le t\le z_2(x,y)\bigr\}
+  \]
+  --- сечение области $\Omega$ плоскостью $z=t$. Если при каждом
+  $t\in[c,d]$ существует интеграл по этому сечению, то
+  \begin{equation}
+    \iiint_\Omega f(x,y,z)\dd x\dd y\dd z
+      =\iint_D \left( \int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\dd z \right) \dd S.
+    \label{eq:fubini-triple-1}
+  \end{equation}
+  \begin{equation}
+  	\iiint_\Omega f(x,y,z)\dd x\dd y\dd z
+  	= \int_c^d \left( \iint_{\Omega(t)} f(x,y,t)\dd x\dd y \right)\dd t
+  	\label{eq:fubini-triple-2}
+  \end{equation}
+\end{theorem}
+
+\begin{corollary}{fubini-triple}{full-extruction}
+Если в формуле \eqref{eq:fubini-triple-1} проекция $D$ элементарна относительно оси $Ox$ и соответствующие
+повторные интегралы существуют, то
+\begin{equation}
+	\iiint_\Omega f(x,y,z)\dd x\dd y\dd z
+	=\int_a^b\dd x\int_{y_1(x)}^{y_2(x)}\dd y
+	\int_{z_1(x,y)}^{z_2(x,y)}f(x,y,z)\dd z .
+	\label{eq:fubini-triple-iterated}
+\end{equation}
+\end{corollary}
+
+Для вычисления объёма стандартного в направлении оси $Oz$ тела полагаем $f\equiv1$. Тогда из \eqref{eq:fubini-triple-1}
+\begin{equation}
+  \begin{aligned}
+    V
+      &=\iiint_\Omega\dd V
+       =\iint_D\dd S\int_{z_1(x,y)}^{z_2(x,y)}\dd z\\
+      &=\iint_D\bigl(z_2(x,y)-z_1(x,y)\bigr)\dd S .
+  \end{aligned}
+  \label{eq:volume-between-surfaces}
+\end{equation}
+
+\begin{remark}
+Для тела $\Omega$, не являющегося элементарным относительно выбранной
+плоскости, вертикальное сечение может состоять из нескольких отрезков.
+Тогда на всей проекции нельзя задать одну пару функций $z_1(x,y)$ и
+$z_2(x,y)$, и формула \eqref{eq:volume-between-surfaces} в таком виде
+неприменима; область следует разбить на конечное число элементарных
+частей и использовать аддитивность интеграла. Объём при этом по-прежнему
+равен $V=\iiint_\Omega\dd V.$
+При вычислении такого интеграла можно перейти к цилиндрическим или
+сферическим координатам с целью сделать область элементарной.
+\end{remark}
+
+\textbf{Пример.} Найдём объём тела, ограниченного поверхностями
+\[
+y=16\sqrt{2x},\qquad y=\sqrt{2x},\qquad z=0,\qquad x+z=2.
+\]
+Его проекция на плоскость $Oxy$ задаётся неравенствами
+\[
+0\le x\le2,\qquad \sqrt{2x}\le y\le16\sqrt{2x},
+\]
+то есть область $D$ элементарна относительно оси $Ox$, а тело $\Omega$
+элементарно относительно оси $Oz$. Тело и его проекция изображены
+на рисунке~\ref{fig:volume-example-projection}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+		% Тело и его проекция в пространстве
+		\begin{scope}[declare function={
+				sx(\a,\b)=\a+0.045*\b;
+				sy(\a,\b,\c)=0.028*\b+0.8*\c;
+				sxl(\a)=\a+0.045*sqrt(2*\a);
+				syl(\a,\c)=0.028*sqrt(2*\a)+0.8*\c;
+				sxu(\a)=\a+0.045*16*sqrt(2*\a);
+				syu(\a,\c)=0.028*16*sqrt(2*\a)+0.8*\c;
+			}]
+			% Оси координат
+			\draw[->, thick, Ink] (-0.2,0) -- (3.9,0) node[below] {$x$};
+			\draw[->, thick, Ink] (0,-0.12) -- (0,2.0) node[left] {$z$};
+			\draw[->, thick, Ink] (0,0) -- ({sx(0,35)},{sy(0,35,0)})
+			node[right] {$y$};
+			
+			% Основание — проекция D
+			\fill[CorBlue!22]
+			plot[domain=0:2,samples=60] ({sxl(\x)},{syl(\x,0)})
+			-- plot[domain=2:0,samples=60] ({sxu(\x)},{syu(\x,0)})
+			-- cycle;
+			
+			% Боковые поверхности
+			\fill[CorBlue!12, fill opacity=0.7]
+			plot[domain=0:2,samples=60] ({sxl(\x)},{syl(\x,0)})
+			-- plot[domain=2:0,samples=60] ({sxl(\x)},{syl(\x,2-\x)})
+			-- cycle;
+			\fill[Accent!12, fill opacity=0.55]
+			plot[domain=0:2,samples=60] ({sxu(\x)},{syu(\x,0)})
+			-- plot[domain=2:0,samples=60] ({sxu(\x)},{syu(\x,2-\x)})
+			-- cycle;
+			
+			% Верхняя грань
+			\fill[ThmRed!10, fill opacity=0.55]
+			plot[domain=0:2,samples=60] ({sxl(\x)},{syl(\x,2-\x)})
+			-- plot[domain=2:0,samples=60] ({sxu(\x)},{syu(\x,2-\x)})
+			-- cycle;
+			
+			% Контуры
+			\draw[thick, Ink]
+			plot[domain=0:2,samples=60] ({sxl(\x)},{syl(\x,0)});
+			\draw[thick, Ink]
+			plot[domain=0:2,samples=60] ({sxu(\x)},{syu(\x,0)});
+			\draw[thick, Accent]
+			plot[domain=0:2,samples=60] ({sxl(\x)},{syl(\x,2-\x)});
+			\draw[thick, Accent]
+			plot[domain=0:2,samples=60] ({sxu(\x)},{syu(\x,2-\x)});
+			\draw[thick, Ink] (0,0) -- (0,1.6);
+			\draw[thick, Ink]
+			({sxl(2)},{syl(2,0)}) -- ({sxu(2)},{syu(2,0)});
+			
+			% Вертикальное сечение над точкой области D
+			\draw[dashed, Accent]
+			({sx(0.85,5)},{sy(0.85,5,0)})
+			-- ({sx(0.85,5)},{sy(0.85,5,1.15)});
+			\fill[Accent] ({sx(0.85,5)},{sy(0.85,5,0)}) circle (1.4pt);
+			\fill[Accent] ({sx(0.85,5)},{sy(0.85,5,1.15)}) circle (1.4pt);
+			
+			\node at (1.65,-0.38) {(а)};
+			\node at (2.55,0.30) {$D$};
+			\node at (1.45,1.90) {$\Omega$};
+		\end{scope}
+		
+		% Проекция D в плоскости Oxy
+		\begin{scope}[shift={(5.1,0)}, declare function={
+				qx(\a)=\a;
+				qyl(\a)=0.08*sqrt(2*\a);
+				qyu(\a)=0.08*16*sqrt(2*\a);
+			}]
+			\draw[->, thick, Ink] (-0.2,0) -- (2.6,0) node[below] {$x$};
+			\draw[->, thick, Ink] (0,-0.15) -- (0,2.95) node[left] {$y$};
+			
+			\fill[CorBlue!22]
+			plot[domain=0:2,samples=60] ({qx(\x)},{qyl(\x)})
+			-- plot[domain=2:0,samples=60] ({qx(\x)},{qyu(\x)})
+			-- cycle;
+			\draw[thick, Ink]
+			plot[domain=0:2,samples=60] ({qx(\x)},{qyl(\x)});
+			\draw[thick, Ink]
+			plot[domain=0:2,samples=60] ({qx(\x)},{qyu(\x)});
+			\draw[thick, Accent] (2,{qyl(2)}) -- (2,{qyu(2)});
+			
+			\node[below] at (2,0) {$2$};
+			\node[font=\footnotesize, text=Accent] at (1.15,2.65)
+			{$y=16\sqrt{2x}$};
+			\node[font=\footnotesize, text=Accent] at (1.35,0.58)
+			{$y=\sqrt{2x}$};
+			\node at (1.10,1.05) {$D$};
+			\node at (1.10,-0.38) {(б)};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{Слева изображено тело $\Omega$, справа --- его проекция $D$ на
+		плоскость $Oxy$. Масштабы по осям условны.}
+	\label{fig:volume-example-projection}
+\end{figure}
+
+Для каждой точки $(x,y)$ из проекции координата $z$ изменяется от
+$0$ до $2-x$. По формуле \eqref{eq:volume-between-surfaces}
+\begin{align*}
+	V
+	&=\int_0^2\dd x\int_{\sqrt{2x}}^{16\sqrt{2x}}(2-x)\dd y\\
+	&=15\int_0^2\sqrt{2x}\,(2-x)\dd x\\
+	&=15\sqrt2
+	\left(\frac{4}{3}\,2^{3/2}-\frac{2}{5}\,2^{5/2}\right)
+	=32.
+\end{align*}
+
+\section*{Физические приложения}
+
+Рассмотрим плоскую пластинку $D$ с поверхностной плотностью
+$\mu(x,y)$. Масса малого участка пластинки площади $\dd S$ равна
+\[
+  \dd m=\mu(x,y)\dd S.
+\]
+Разбивая пластинку на части, суммируя их массы и переходя к пределу,
+получаем массу всей пластинки:
+\begin{equation}
+  m=\iint_D\mu(x,y)\dd S.
+  \label{eq:lamina-mass}
+\end{equation}
+
+\begin{additionalinfo}[title={Центр масс и моменты инерции}]
+	Для плоской пластинки с поверхностной плотностью $\mu(x,y)$ и массой
+	$m$, определяемой формулой \eqref{eq:lamina-mass}, координаты центра
+	масс имеют вид
+	\[
+	x_C=\frac{1}{m}\iint_D x\,\mu(x,y)\dd S,\qquad
+	y_C=\frac{1}{m}\iint_D y\,\mu(x,y)\dd S.
+	\]
+	Моменты инерции пластинки относительно координатных осей и начала
+	координат равны
+	\[
+	I_x=\iint_D y^2\mu(x,y)\dd S,\qquad
+	I_y=\iint_D x^2\mu(x,y)\dd S,
+	\]
+	\[
+	I_O=\iint_D(x^2+y^2)\mu(x,y)\dd S=I_x+I_y.
+	\]
+\end{additionalinfo}
+

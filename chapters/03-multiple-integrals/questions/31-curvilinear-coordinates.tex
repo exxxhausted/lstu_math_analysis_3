@@ -1,0 +1,168 @@
+% !TeX root = ../../preview-03-multiple-integrals.tex
+% Один файл = один экзаменационный вопрос.
+% Не вводите номера вручную: их формирует LaTeX.
+\examquestion{curvilinear-coordinates}{Криволинейные координаты. Полярные, цилиндрические и сферические координаты}
+
+\section*{Криволинейные координаты}
+
+Пусть $G$ --- область в пространстве переменных $(u,v,w)$, а $D$ --- область
+в пространстве $(x,y,z)$. Рассмотрим преобразование
+\begin{equation}
+  x=x(u,v,w),\qquad y=y(u,v,w),\qquad z=z(u,v,w),
+  \qquad (u,v,w)\in G.
+  \label{eq:curvilinear-coordinate-transformation}
+\end{equation}
+
+\begin{definition}{Криволинейные координаты}{curvilinear-coordinates}
+  Пусть преобразование \eqref{eq:curvilinear-coordinate-transformation}
+  взаимно однозначно переводит $G$ в $D$, функции $x(u,v,w)$, $y(u,v,w)$
+  и $z(u,v,w)$ имеют в $G$ непрерывные частные производные первого порядка,
+  а якобиан
+  \[
+    J(u,v,w)
+      =\frac{\partial(x,y,z)}{\partial(u,v,w)}
+      =\begin{vmatrix}
+         x_u' & x_v' & x_w'\\
+         y_u' & y_v' & y_w'\\
+         z_u' & z_v' & z_w'
+       \end{vmatrix}
+  \]
+  отличен от нуля в $G$. Тогда числа $u,v,w$ называют
+  \textbf{криволинейными координатами} точки $(x,y,z)$.
+\end{definition}
+
+Если две из координат $u,v,w$ фиксированы, а третья изменяется, получается
+\textbf{координатная линия}. Если фиксирована одна координата, получается
+\textbf{координатная поверхность}.
+\\
+
+\section*{Полярные координаты}
+
+\begin{definition}{Полярные координаты}{polar-coordinates}
+\textbf{Полярные координаты} на плоскости задаются формулами
+\[
+  x=r\cos\varphi,\qquad y=r\sin\varphi,
+  \qquad 0\le r<\infty,\quad 0\le\varphi<2\pi .
+\]
+\end{definition}
+Координатные линии $r=\mathrm{const}$ --- окружности с центром в начале
+координат, а линии $\varphi=\mathrm{const}$ --- лучи, выходящие из начала
+координат.
+
+Якобиан преобразования равен
+\begin{align*}
+  J(r,\varphi)
+    &=\frac{\partial(x,y)}{\partial(r,\varphi)}
+      =\begin{vmatrix}
+         x_r & x_\varphi\\
+         y_r & y_\varphi
+       \end{vmatrix}
+      =\begin{vmatrix}
+         \cos\varphi & -r\sin\varphi\\
+         \sin\varphi & r\cos\varphi
+       \end{vmatrix}\\
+    &=r\cos^2\varphi+r\sin^2\varphi=\boxed{r}.
+\end{align*}
+Следовательно,
+\[
+  \dd S=r\dd r\dd\varphi,\qquad
+  \iint_D f(x,y)\dd x\dd y
+    =\iint_G f(r\cos\varphi,r\sin\varphi)\,r\dd r\dd\varphi .
+\]
+
+\section*{Цилиндрические координаты}
+\begin{definition}{Цилиндрические координаты}{cylindric-coordinates}
+\textbf{Цилиндрические координаты} в пространстве задаются формулами
+\[
+  x=r\cos\varphi,\qquad y=r\sin\varphi,\qquad z=z,
+  \qquad 0\le r<\infty,\quad 0\le\varphi<2\pi,\quad z\in\R .
+\]
+\end{definition}
+Координатные поверхности имеют вид:
+\begin{itemize}
+  \item $r=\mathrm{const}$ --- круговые цилиндры с осью $Oz$;
+  \item $\varphi=\mathrm{const}$ --- полуплоскости, ограниченные осью $Oz$;
+  \item $z=\mathrm{const}$ --- плоскости, параллельные плоскости $Oxy$.
+\end{itemize}
+
+Вычисляем якобиан:
+\[
+  J(r,\varphi,z)
+    =\begin{vmatrix}
+       \cos\varphi & -r\sin\varphi & 0\\
+       \sin\varphi & r\cos\varphi & 0\\
+       0 & 0 & 1
+     \end{vmatrix}
+    =1\cdot
+     \begin{vmatrix}
+       \cos\varphi & -r\sin\varphi\\
+       \sin\varphi & r\cos\varphi
+     \end{vmatrix}
+    =\boxed{r}.
+\]
+Поэтому
+\[
+  \dd V=r\dd r\dd\varphi\dd z,\qquad
+  \iiint_D f(x,y,z)\dd x\dd y\dd z
+    =\iiint_G f(r\cos\varphi,r\sin\varphi,z)\,
+      r\dd r\dd\varphi\dd z .
+\]
+
+\section*{Сферические координаты}
+\begin{definition}{Сферические координаты}{sphere-coordinates}
+\textbf{Сферические координаты} задаются формулами
+\[
+  x=r\sin\theta\cos\varphi,\qquad
+  y=r\sin\theta\sin\varphi,\qquad
+  z=r\cos\theta,
+\]
+где
+\[
+  0\le r<\infty,\qquad 0\le\theta\le\pi,\qquad 0\le\varphi<2\pi .
+\]
+Здесь $\theta$ --- угол между радиус-вектором точки и положительной
+полуосью $Oz$.
+\end{definition}
+Координатные поверхности $r=\mathrm{const}$,
+$\theta=\mathrm{const}$ и $\varphi=\mathrm{const}$ являются соответственно
+сферами с центром $O$, круговыми конусами с осью $Oz$ и полуплоскостями,
+ограниченными осью $Oz$.
+
+Якобиан преобразования равен
+\begin{align*}
+  J(r,\theta,\varphi)
+    &=\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}\\
+    &=\begin{vmatrix}
+       \sin\theta\cos\varphi & r\cos\theta\cos\varphi &
+         -r\sin\theta\sin\varphi\\
+       \sin\theta\sin\varphi & r\cos\theta\sin\varphi &
+         r\sin\theta\cos\varphi\\
+       \cos\theta & -r\sin\theta & 0
+     \end{vmatrix}=\\
+    &=\cos\theta
+      \begin{vmatrix}
+        r\cos\theta\cos\varphi & -r\sin\theta\sin\varphi\\
+        r\cos\theta\sin\varphi & r\sin\theta\cos\varphi
+      \end{vmatrix}
+    +r\sin\theta
+      \begin{vmatrix}
+        \sin\theta\cos\varphi & -r\sin\theta\sin\varphi\\
+        \sin\theta\sin\varphi & r\sin\theta\cos\varphi
+      \end{vmatrix}=\\
+    &=\cos\theta\,(r^2\sin\theta\cos\theta)
+      +r\sin\theta\,(r\sin^2\theta)=
+    r^2\sin\theta\,(\cos^2\theta+\sin^2\theta)=\\
+    &=\boxed{r^2\sin\theta}.
+\end{align*}
+Следовательно,
+\[
+ \dd V=r^2\sin\theta\dd r\dd\theta\dd\varphi .
+\]
+Поэтому
+\begin{align*}
+  \iiint_D f(x,y,z)\dd x\dd y\dd z
+    &=\iiint_G f(r\sin\theta\cos\varphi,\,
+                  r\sin\theta\sin\varphi,\,
+                  r\cos\theta)
+    \cdot r^2\sin\theta\dd r\dd\theta\dd\varphi .
+\end{align*}
