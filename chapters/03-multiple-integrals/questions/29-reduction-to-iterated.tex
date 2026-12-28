@@ -96,7 +96,7 @@
     \label{eq:darboux-bounds}
   \end{equation}
   
-  \textbf{Зафиксируем} произвольное число $x=\xi_i\in[x_{i-1},x_i]$ (нам потребуется множество точек $\{\xi_i\}_{i=1}^{n}$ -- по одной на каждый частичный отрезок) и проинтегрируем неравенство \eqref{eq:darboux-bounds} по $y$ в пределах от $y_{j-1}$ до
+  \textbf{Зафиксируем} произвольное число $x=\xi_i\in[x_{i-1},x_i]$ (нам потребуется множество точек $\xi = \{\xi_i\}_{i=1}^{n}$ -- по одной на каждый частичный отрезок) и проинтегрируем неравенство \eqref{eq:darboux-bounds} по $y$ в пределах от $y_{j-1}$ до
   $y_j$. Получим
   \begin{equation}
     m_{ij}\,\Delta y_j
@@ -129,7 +129,7 @@
   \lim_{|\tau|\to0}\sum_{i=1}^{n}\sum_{j=1}^{m} M_{ij}\,\Delta x_i\,\Delta y_j = \lim_{|\tau|\to0} \sum_{k=1}^{n\cdot m}M_k\mu(P_k) = \lim_{|\tau|\to0} S_{\tau}
   \]
   \[
-  \lim_{|\tau|\to0}\sum_{i=1}^{n} I(\xi_i)\,\Delta x_i= \lim_{|\lambda|\to0} \sigma_{\lambda}^{I}(\xi_1, \dots, \xi_n)
+  \lim_{|\tau|\to0}\sum_{i=1}^{n} I(\xi_i)\,\Delta x_i= \lim_{|\lambda|\to0} \sigma_{\lambda}(I,\xi)=\int_{a}^{b} I(x)\dd x
   \]
   
   Так как $f(x,y)$ по условию интегрируема на $P$, то пределы нижних и верхних сумм Дарбу существуют и равны двойному интегралу (критерий интегрируемости):
@@ -140,9 +140,8 @@
   Так как пределы левой и правой частей тройного неравенства \eqref{eq:squeeze} существуют и равны, то существует и центральный предел (как видно выше, это предел интегральных сумм, построенных по функции $I$, разбиению $\lambda$ оси $x$ и набору точек $\{\xi_i\}_{i=1}^n$). Этот предел равен 
 
   \begin{align*}
-  	\lim_{|\lambda|\to0}\sigma_{\lambda}^{I}(\xi_1,\dots,\xi_n)
-  	&= \int_{a}^{b} I(x)\dd x
-  	= \int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y =\\
+  	\lim_{|\lambda|\to0} \sigma_{\lambda}(I,\xi)=\int_{a}^{b} I(x)\dd x
+  	&= \int_{a}^{b}\dd x\int_{c}^{d} f(x,y)\dd y =\\
   	&= \lim_{|\tau|\to0} S_{\tau}
   	= \lim_{|\tau|\to0} s_{\tau}
   	= \iint_{P} f(x,y)\dd x\dd y .
