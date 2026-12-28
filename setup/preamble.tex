@@ -17,11 +17,44 @@
 \usepackage[most]{tcolorbox}
 \tcbuselibrary{theorems,breakable,skins}
 
+% Режим печати.
+% \printmodetrue  — двусторонняя печать: зеркальные поля и увеличенное
+%                   внутреннее поле под сшивание и дырокол.
+% \printmodefalse — обычный односторонний режим для экрана и предпросмотра.
+\newif\ifprintmode
+\printmodefalse
+% Для включения печатного режима раскомментируйте следующую строку:
+% \printmodetrue
+
 % Страница и типографика
-\usepackage[
-  top=24mm,bottom=25mm,left=27mm,right=23mm,
-  headheight=14pt,headsep=8mm,footskip=12mm
-]{geometry}
+\ifprintmode
+  \usepackage[
+    twoside,
+    top=24mm,bottom=25mm,inner=35mm,outer=20mm,
+    headheight=24pt,headsep=8mm,footskip=12mm
+  ]{geometry}
+\else
+  \usepackage[
+    top=24mm,bottom=25mm,left=27mm,right=23mm,
+    headheight=24pt,headsep=8mm,footskip=12mm
+  ]{geometry}
+\fi
+
+% В двустороннем режиме \cleardoublepage вставляет пустую страницу,
+% но по умолчанию оставляет на ней колонтитул. Делаем такие страницы пустыми.
+\makeatletter
+\ifprintmode
+  \renewcommand{\cleardoublepage}{%
+    \clearpage
+    \if@twoside
+      \ifodd\c@page\else
+        \thispagestyle{empty}%
+        \hbox{}\newpage
+      \fi
+    \fi
+  }
+\fi
+\makeatother
 \usepackage{microtype}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
@@ -88,7 +121,7 @@
   {\S\,\thesection}
   {0.75em}
   {}
-\titlespacing*{\section}{0pt}{22pt}{11pt}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
 
 \titleformat{\subsection}
   {\normalfont\large\bfseries\color{Ink}}
@@ -100,10 +133,16 @@
 % Первый аргумент — стабильный машинный ключ, второй — видимое название.
 % Номер параграфа вычисляется LaTeX и не записывается вручную.
 % Перед заголовком ставится тонкая черта-разделитель между параграфами.
+% Отступ вокруг черты-разделителя между экзаменационными вопросами.
+% Величина задаётся одним параметром, поэтому отступы сверху и снизу
+% от черты остаются одинаковыми. После черты вычитается высота заголовка
+% над строкой, чтобы визуальный зазор до букв был таким же, как до черты.
+\newlength{\examquestionsep}
+\setlength{\examquestionsep}{32pt}
 \newcommand{\examquestionrule}{%
-  \par\vspace{18pt}%
+  \par\addvspace{\examquestionsep}%
   {\color{Ink}\hrule height 0.4pt}%
-  \vspace{-4pt}%
+  \nobreak\vspace{\dimexpr\examquestionsep-4pt\relax}%
 }
 \newcommand{\examquestion}[2]{%
   \iffirstquestioninchapter
@@ -120,8 +159,14 @@
 % Колонтитулы
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\nouppercase{\rightmark}}
-\fancyhead[R]{\small\thepage}
+\ifprintmode
+  % Двусторонний режим: номер страницы на внешнем поле, заголовок — на внутреннем.
+  \fancyhead[LE,RO]{\small\thepage}
+  \fancyhead[RE,LO]{\small\nouppercase{\rightmark}}
+\else
+  \fancyhead[L]{\small\nouppercase{\rightmark}}
+  \fancyhead[R]{\small\thepage}
+\fi
 \renewcommand{\headrulewidth}{0.35pt}
 \renewcommand{\footrulewidth}{0pt}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
@@ -136,8 +181,11 @@
 % вопроса, поэтому нумерация определений не влияет на нумерацию теорем.
 % Первый объект каждого типа в вопросе 1 получает номер 1.1,
 % следующий — 1.2 и т. д.
+% Блоки определений, теорем, следствий и замечаний не разрываются между
+% страницами (без опции breakable). Дополнительная информация ниже остаётся
+% разрывной, так как может занимать больше страницы.
 \newtcbtheorem[number within=section]{definition}{Определение}{%
-  enhanced,breakable,
+  enhanced,
   colback=DefBg,colframe=DefGreen,colbacktitle=DefGreen,coltitle=white,
   fonttitle=\bfseries,boxrule=0.45pt,
   borderline west={2pt}{0pt}{DefGreen},
@@ -147,7 +195,7 @@
 }{def}
 
 \newtcbtheorem[number within=section]{theorem}{Теорема}{%
-  enhanced,breakable,
+  enhanced,
   colback=ThmBg,colframe=ThmRed,colbacktitle=ThmRed,coltitle=white,
   fonttitle=\bfseries,boxrule=0.45pt,
   borderline west={2pt}{0pt}{ThmRed},
@@ -162,7 +210,7 @@
 % Например, если родительская теорема имеет номер 1.2, заголовок будет
 % «Следствие 1 теоремы 1.2»; следующее следствие той же теоремы — номер 2.
 \newtcolorbox{corollarybox}[1]{%
-  enhanced,breakable,
+  enhanced,
   colback=CorBg,colframe=CorBlue,colbacktitle=CorBlue,coltitle=white,
   fonttitle=\bfseries,boxrule=0.4pt,
   borderline west={1.7pt}{0pt}{CorBlue},
@@ -189,7 +237,7 @@
 
 % Замечание без нумерации; заголовок можно уточнить опцией title.
 \newtcolorbox{remark}[1][]{%
-  enhanced,breakable,
+  enhanced,
   colback=RemarkBg,colframe=RemarkBg,
   boxrule=0pt,borderline west={1.7pt}{0pt}{RemarkBlue},
   coltitle=RemarkBlue,fonttitle=\bfseries,
