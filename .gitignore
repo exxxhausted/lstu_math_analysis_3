@@ -15,7 +15,9 @@
 # Generated PDFs
 /main.pdf
 /example/main.pdf
-/preview-*.pdf
+
+# Local chapter previews (sources and build artifacts)
+/preview-*
 
 # OCR/build working directories
 /build/
